@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AGUXTIN — a scrollytelling experience</title>
+<meta name="description" content="An immersive scrollytelling story about Aguxtin, the wandering painter who dreams in lines." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- Custom cursor -->
+<div class="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" aria-hidden="true"></div>
+
+<!-- Progress rail -->
+<div class="rail" aria-hidden="true"><div class="rail-fill"></div></div>
+
+<!-- Nav -->
+<nav class="nav">
+  <div class="nav-mark">A.</div>
+  <div class="nav-meta">a scrollytelling story · 2026</div>
+</nav>
+
+<main id="scroll">
+
+  <!-- ░░ HERO ░░ -->
+  <section class="scene scene-hero" data-scene="hero">
+    <div class="grain"></div>
+    <div class="particles" id="particles"></div>
+
+    <div class="hero-stack">
+      <span class="eyebrow" data-split>An artistic character</span>
+      <h1 class="display" aria-label="Aguxtin">
+        <span class="char">A</span><span class="char">G</span><span class="char">U</span><span class="char">X</span><span class="char">T</span><span class="char">I</span><span class="char">N</span>
+      </h1>
+      <p class="lede" data-split>Before the world had color,<br/>he dreamed in lines.</p>
+    </div>
+
+    <div class="scroll-cue">
+      <span>scroll</span>
+      <div class="cue-line"></div>
+    </div>
+  </section>
+
+  <!-- ░░ ACT I — THE AWAKENING ░░ -->
+  <section class="scene scene-awaken" data-scene="awaken">
+    <div class="awaken-bg"></div>
+    <div class="awaken-stage">
+
+      <!-- The character SVG -->
+      <svg class="aguxtin" viewBox="0 0 400 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a1410"/>
+            <stop offset="1" stop-color="#2a1f17"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Brush trail (drawn on scroll) -->
+        <path class="brushstroke" d="M -20 480 C 60 460, 140 520, 220 470 S 380 440, 460 480"
+              stroke="#c97a3e" stroke-width="14" stroke-linecap="round" fill="none" />
+
+        <!-- Coat / body -->
+        <path class="part coat" d="M120 320 Q200 290 280 320 L300 560 L100 560 Z" fill="url(#coat)"/>
+        <!-- Arm holding brush -->
+        <path class="part arm" d="M275 340 Q330 380 360 360 L365 380 Q330 405 270 380 Z" fill="#1a1410"/>
+        <!-- Brush handle -->
+        <rect class="part brush-handle" x="355" y="345" width="38" height="6" rx="2" fill="#3a2a1a" transform="rotate(-20 374 348)"/>
+        <!-- Brush tip -->
+        <path class="part brush-tip" d="M392 332 L412 326 L408 348 L390 350 Z" fill="#c97a3e" transform="rotate(-20 400 338)"/>
+        <!-- Neck -->
+        <rect class="part neck" x="185" y="280" width="30" height="40" fill="#d9b89a"/>
+        <!-- Head -->
+        <ellipse class="part head" cx="200" cy="240" rx="55" ry="65" fill="#e6c5a5"/>
+        <!-- Eyes -->
+        <circle class="part eye eye-l" cx="180" cy="240" r="3" fill="#1a1410"/>
+        <circle class="part eye eye-r" cx="220" cy="240" r="3" fill="#1a1410"/>
+        <!-- Hat brim -->
+        <ellipse class="part hat-brim" cx="200" cy="185" rx="100" ry="14" fill="#1a1410"/>
+        <!-- Hat crown -->
+        <path class="part hat-crown" d="M148 185 Q150 110 200 110 Q250 110 252 185 Z" fill="#1a1410"/>
+        <!-- Hat band -->
+        <rect class="part hat-band" x="148" y="170" width="104" height="8" fill="#c97a3e"/>
+      </svg>
+
+      <div class="awaken-copy">
+        <span class="ord" data-split>I.</span>
+        <h2 class="serif" data-split>The Awakening</h2>
+        <p data-split>His eyes opened to a world unpainted.<br/>The first stroke was waiting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ ACT II — THE BRUSHSTROKE (pinned) ░░ -->
+  <section class="scene scene-brush" data-scene="brush">
+    <div class="brush-stage">
+      <svg class="big-stroke" viewBox="0 0 1600 600" preserveAspectRatio="none">
+        <path d="M -50 380 C 200 200, 500 520, 800 300 S 1400 180, 1700 360"
+              stroke="#c97a3e" stroke-width="38" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="brush-copy">
+        <span class="ord" data-split>II.</span>
+        <h2 class="serif" data-split>The Brushstroke</h2>
+        <p data-split>One arc of pigment, and the silence became a song.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ ACT III — THE JOURNEY (horizontal pin) ░░ -->
+  <section class="scene scene-journey" data-scene="journey">
+    <div class="journey-track">
+
+      <div class="journey-panel">
+        <div class="layer mountain-far" data-speed="0.2"></div>
+        <div class="layer mountain-mid" data-speed="0.45"></div>
+        <div class="layer mountain-near" data-speed="0.75"></div>
+        <div class="layer ground" data-speed="1"></div>
+        <div class="walker">
+          <svg viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="60" cy="40" rx="28" ry="8" fill="#1a1410"/>
+            <path d="M32 40 Q34 8 60 8 Q86 8 88 40 Z" fill="#1a1410"/>
+            <ellipse cx="60" cy="68" rx="22" ry="24" fill="#e6c5a5"/>
+            <path d="M38 90 Q60 80 82 90 L92 180 L28 180 Z" fill="#1a1410"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="journey-copy">
+        <span class="ord" data-split>III.</span>
+        <h2 class="serif" data-split>The Wandering</h2>
+        <p data-split>He walked where the canvas ended,<br/>and started again where the wind began.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ ACT IV — THE STUDIO ░░ -->
+  <section class="scene scene-studio" data-scene="studio">
+    <div class="studio-grid">
+      <div class="studio-copy">
+        <span class="ord" data-split>IV.</span>
+        <h2 class="serif" data-split>The Studio</h2>
+        <p data-split>Inside four quiet walls, every memory found a frame.</p>
+      </div>
+      <div class="studio-wall">
+        <div class="frame f1"></div>
+        <div class="frame f2"></div>
+        <div class="frame f3"></div>
+        <div class="frame f4"></div>
+        <div class="frame f5"></div>
+        <div class="frame f6"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ░░ OUTRO ░░ -->
+  <section class="scene scene-outro" data-scene="outro">
+    <div class="outro-stack">
+      <span class="eyebrow" data-split>The story continues</span>
+      <h2 class="display-sm" data-split>Follow Aguxtin.</h2>
+      <a class="cta" href="#" data-magnet>
+        <span>Enter the journal</span>
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <footer class="foot">
+        <span>Aguxtin · 2026</span>
+        <span>Built with GSAP + Lenis</span>
+      </footer>
+    </div>
+  </section>
+
+</main>
+
+<!-- Libraries -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
